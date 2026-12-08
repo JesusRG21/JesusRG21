@@ -1,0 +1,124 @@
+name: Snake and Commits
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * *"
+
+permissions: {}
+
+concurrency:
+  group: profile-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Generate the snake
+        uses: dahan8473/snake-and-commits@c55d1f1668e849195f395a9d93c56e74b68aaac2 # v1
+        with:
+          github_user: JesusRG21
+          output: dist/snake.svg
+          theme: green
+          frame: "true"
+
+      - name: Save the SVG
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: profile-snake
+          path: dist/snake.svg
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Download the SVG
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: profile-snake
+          path: dist
+
+      - name: Update only snake.svg
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree as ET
+
+          svg = Path("dist/snake.svg").read_bytes()
+          lower_svg = svg.lower()
+          if len(svg) > 2_000_000 or any(
+              marker in lower_svg for marker in (b"<!doctype", b"<!entity", b"url(", b"@import")
+          ):
+              raise SystemExit("Unexpected SVG content")
+
+          namespace = "{http://www.w3.org/2000/svg}"
+          root = ET.fromstring(svg)
+          allowed_tags = {namespace + tag for tag in ("svg", "style", "rect", "text")}
+          if root.tag != namespace + "svg" or any(
+              element.tag not in allowed_tags
+              or any(
+                  name.rsplit("}", 1)[-1].lower().startswith("on")
+                  or name.rsplit("}", 1)[-1].lower() in {"href", "src"}
+                  for name in element.attrib
+              )
+              for element in root.iter()
+          ):
+              raise SystemExit("Unexpected SVG elements or attributes")
+
+          branch = os.environ["DEFAULT_BRANCH"]
+          url = (
+              os.environ["GITHUB_API_URL"]
+              + "/repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/snake.svg"
+          )
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+
+          try:
+              query = urlencode({"ref": branch})
+              with urlopen(Request(url + "?" + query, headers=headers), timeout=20) as response:
+                  current_sha = json.load(response)["sha"]
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+              current_sha = None
+
+          blob_header = f"blob {len(svg)}\0".encode()
+          if current_sha == hashlib.sha1(blob_header + svg).hexdigest():
+              print("The SVG is already up to date.")
+              raise SystemExit(0)
+
+          update = {
+              "message": "Update contribution snake",
+              "branch": branch,
+              "content": base64.b64encode(svg).decode("ascii"),
+          }
+          if current_sha:
+              update["sha"] = current_sha
+          request = Request(url, json.dumps(update).encode(), headers, method="PUT")
+          with urlopen(request, timeout=30) as response:
+              print(f"Published snake.svg (HTTP {response.status}).")
+          PY
