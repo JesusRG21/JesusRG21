@@ -15,7 +15,9 @@ Disfruto convertir diseños en interfaces adaptables, crear componentes reutiliz
 </p>- Vue 3 · Composition API, componentes reutilizables y manejo de estado.
 - HTML5 y CSS3 · Maquetación semántica y diseño responsive con Flexbox y Grid.
 - JavaScript (ES6+) · Eventos, programación asíncrona y consumo de APIs REST.
-- Bootstrap · Sistema de cuadrícula, utilidades y componentes para interfaces adaptables.\n
+- Bootstrap · Sistema de cuadrícula, utilidades y componentes para interfaces adaptables.
+
+
 📊 Mi actividad de programación
 <img src="https://wakatime.com/share/@7d54eb27-dda8-4ded-929a-1bbae47e93f5/fc3c4606-9034-4280-98c5-a75754c2ef72.svg" width="100%" height="260" alt="Mi actividad de programación en WakaTime">🐍 Mis contribuciones en GitHub
 <p align="center">
