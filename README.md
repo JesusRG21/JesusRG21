@@ -16,11 +16,8 @@ Disfruto convertir diseños en interfaces adaptables, crear componentes reutiliz
 - HTML5 y CSS3 · Maquetación semántica y diseño responsive con Flexbox y Grid.
 - JavaScript (ES6+) · Eventos, programación asíncrona y consumo de APIs REST.
 - Bootstrap · Sistema de cuadrícula, utilidades y componentes para interfaces adaptables.
-## 📊 Mi actividad de programación
-
-![Mi actividad de programación en WakaTime](https://wakatime.com/share/@7d54eb27-dda8-4ded-929a-1bbae47e93f5/dff3c264-c102-492d-870d-b60e03abfba3.svg)
-
-🐍 Mis contribuciones en GitHub
+📊 Mi actividad de programación
+<img src="https://wakatime.com/share/@7d54eb27-dda8-4ded-929a-1bbae47e93f5/fc3c4606-9034-4280-98c5-a75754c2ef72.svg" width="300" alt="Mi actividad de programación en WakaTime">🐍 Mis contribuciones en GitHub
 <p align="center">
   <img src="./snake.svg" width="100%" alt="Serpiente animada recorriendo el gráfico de contribuciones de @JesusRG21">
 </p><p align="center">
