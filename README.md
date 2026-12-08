@@ -17,9 +17,8 @@ Disfruto convertir diseños en interfaces adaptables, crear componentes reutiliz
 - JavaScript (ES6+) · Eventos, programación asíncrona y consumo de APIs REST.
 - Bootstrap · Sistema de cuadrícula, utilidades y componentes para interfaces adaptables.
 📊 Mi actividad de programación
-<!--START_SECTION:waka-->
-Estadísticas semanales de WakaTime pendientes de la primera actualización.
-<!--END_SECTION:waka-->🐍 Mis contribuciones en GitHub
+
+🐍 Mis contribuciones en GitHub
 <p align="center">
   <img src="./snake.svg" width="100%" alt="Serpiente animada recorriendo el gráfico de contribuciones de @JesusRG21">
 </p><p align="center">
